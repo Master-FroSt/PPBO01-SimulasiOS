@@ -1,11 +1,12 @@
 package os.core;
-// Isi Identifier (ID unik), State (status), Priority, Program Counter (alamat instruksi berikutnya), Memory Pointers, Context Data, I/O Status Information, dan Accounting Information (process elapsed, time limit).
-
+// Nama : Musyaffa Falih Suryono
+// NIM  : L0124113
 public class Process {
     int processID;
     String name;
     int memoryUsage;
     String status;
+
 //    CONSTRUCTOR
     public Process(int processID, String name, int memoryUsage, String status) {
         this.processID = processID;

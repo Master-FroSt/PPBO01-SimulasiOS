@@ -1,47 +1,43 @@
 // Nama : Musyaffa Falih Suryono
 // NIM  : L0124113
-
-// Program mengenai Task Manager dengan Class, Object, Method, Package, dan Constructor
-// Paket PCB menyimpan proses
-// Import
+// Program simulasi CPU Scheduler dan Task Manager
 
 import os.core.Kernel;
 import os.core.Process;
+import os.ui.TaskManager;
 
 public class PPBO_01_L0124113 {
     public static void main(String[] args) {
-        // 1. Initialize our Kernel
-        Kernel kernel = new Kernel();
+//        Inisialisasi object Kernel
+        Kernel windowsKernel = new Kernel();
 
-        // 2. Create some processes
-        // In a real OS, status would start as "New"
+//        Inisialisasi object TaskManager dengan constructor object Kernel
+        TaskManager myTaskManager = new TaskManager(windowsKernel);
+
+//        Inisialisasi object Process
+        System.out.println("[Pembuatan proses baru]");
         Process p1 = new Process(101, "Chrome", 500, "New");
         Process p2 = new Process(102, "VS Code", 300, "New");
-        Process p3 = new Process(103, "Spotify", 150, "New");
 
-        // 3. Use the kernel to create the processes (adds them to the ready queue)
-        kernel.createProcess(p1);
-        kernel.createProcess(p2);
-        kernel.createProcess(p3);
+//        Panggil method dari object Kernel untuk masukkan Object Process ke daftar proses
+        windowsKernel.createProcess(p1);
+        windowsKernel.createProcess(p2);
+        System.out.println("[Tampilan Task Manager]");
+        myTaskManager.printQueues();
 
-        // Let's see the state of our system
-        kernel.printQueues();
+//        Panggil method dari object Kernel untuk memproses Object Process
+        System.out.println("[Jalankan proses terdepan]");
+        windowsKernel.scheduleNextProcess();
+        System.out.println("[Jalankan proses saat masih ada proses berjalan]");
+        windowsKernel.scheduleNextProcess();
+        myTaskManager.printQueues();
 
-        // 4. Run the scheduler to get the first process running
-        kernel.scheduleNextProcess();
-        kernel.printQueues();
-
-        // Try to schedule again - it shouldn't work because a process is already running
-        kernel.scheduleNextProcess();
-
-        // 5. Terminate the currently running process (p1 has PID 101)
-        kernel.terminateProcess(p1);
-        kernel.printQueues();
-
-        // 6. Now that no process is running, the scheduler can run again
-        kernel.scheduleNextProcess();
-        kernel.printQueues();
+//        Panggil method dari object Kernel untuk menghapus Object Process
+        System.out.println("[Hentikan proses untuk menjalankan proses lain]");
+        windowsKernel.terminateProcess(p1);
+        windowsKernel.scheduleNextProcess();
+        windowsKernel.terminateProcess(p2);
+        myTaskManager.printQueues();
+        windowsKernel.terminateProcess(p2);
     }
 }
-
-// Class

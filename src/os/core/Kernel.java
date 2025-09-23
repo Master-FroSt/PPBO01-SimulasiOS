@@ -1,4 +1,6 @@
 package os.core;
+// Nama : Musyaffa Falih Suryono
+// NIM  : L0124113
 import java.util.ArrayList;
 
 public class Kernel {
@@ -12,14 +14,14 @@ public class Kernel {
     }
 
 //    METHOD
-public void createProcess(Process p) {
+    public void createProcess(Process p) {
         p.change("Ready");
         readyQueue.add(p);
         System.out.println("Process " + p.name + " has been created");
     }
 
     public void scheduleNextProcess() {
-        // Jalankan proses jika ada dan saat CPU tersedia
+        // Jalankan proses hanya jika ada dan ketika CPU tersedia
         if (runningProcess.isEmpty() && !readyQueue.isEmpty()) {
 //            Tambahkan proses paling depan dan hapus dari antrean
             Process p = readyQueue.getFirst();
@@ -37,16 +39,20 @@ public void createProcess(Process p) {
     public void terminateProcess(Process p) {
         boolean removed = runningProcess.remove(p);
 
+//        Validasi proses terminate
         if (removed) {
             System.out.println("Process " + p.name + " is terminated");
         } else {
             System.out.println("No process terminated");
         }
     }
-    public void printQueues() {
-        System.out.println("\n----- SYSTEM STATE -----");
-        System.out.println("Running Processes: " + runningProcess);
-        System.out.println("Ready Queue: " + readyQueue);
-        System.out.println("------------------------\n");
+//    GETTER
+public ArrayList<Process> getReadyQueue() {
+        return readyQueue;
     }
+
+    public ArrayList<Process> getRunningProcess() {
+        return runningProcess;
+    }
+
 }
